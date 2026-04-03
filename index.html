@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>City RP 2</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <div id="top-left">
+        <div id="mission">Missão: Vá até o marcador.</div>
+      </div>
+      <div id="top-right">
+        <div id="wanted">PROCURADO: 0★</div>
+        <div id="money">$ 1000</div>
+      </div>
+
+      <div id="bars">
+        <div class="bar"><span>HP</span><i id="hp-fill"></i></div>
+        <div class="bar"><span>STA</span><i id="stamina-fill"></i></div>
+      </div>
+
+      <div id="mobile-controls">
+        <div id="left-stick" class="stick-zone">
+          <div class="stick-base"></div>
+          <div id="left-knob" class="stick-knob"></div>
+        </div>
+
+        <div id="right-look" class="look-zone"></div>
+
+        <button id="btn-action">AÇÃO</button>
+        <button id="btn-sprint">SPRINT</button>
+        <button id="btn-weather">CLIMA</button>
+      </div>
+    </div>
+
+    <script type="module" src="src/game.js"></script>
+  </body>
+</html>
