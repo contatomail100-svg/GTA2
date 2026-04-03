@@ -1,0 +1,139 @@
+:root {
+  --hud-bg: rgba(10, 12, 16, 0.55);
+  --hud-border: rgba(255, 255, 255, 0.18);
+  --accent: #43d17a;
+  --danger: #ff5a5a;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+#game {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: 10px;
+}
+#top-left, #top-right {
+  position: absolute;
+  top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+}
+#top-left { left: 10px; }
+#top-right { right: 10px; align-items: end; }
+#mission, #wanted, #money {
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+}
+#bars {
+  position: absolute;
+  left: 10px;
+  bottom: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bar {
+  width: 180px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--hud-border);
+  background: rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  position: relative;
+}
+.bar span {
+  position: absolute;
+  left: 8px;
+  top: 1px;
+  font-size: 11px;
+  z-index: 2;
+}
+.bar i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: block;
+  background: linear-gradient(90deg, var(--accent), #8cf1b2);
+}
+
+#mobile-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stick-zone, .look-zone, button {
+  pointer-events: auto;
+}
+.stick-zone {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 120px;
+  height: 120px;
+}
+.stick-base {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--hud-border);
+  background: rgba(0, 0, 0, 0.35);
+}
+.stick-knob {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.25);
+}
+.look-zone {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 42vw;
+  height: 36vh;
+  border-radius: 14px;
+  border: 1px solid var(--hud-border);
+  background: rgba(0,0,0,0.1);
+}
+button {
+  position: absolute;
+  right: 20px;
+  width: 84px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--hud-border);
+  background: rgba(20, 20, 28, 0.75);
+  color: #fff;
+  font-weight: 700;
+}
+#btn-action { bottom: 58vh; }
+#btn-sprint { bottom: 52vh; }
+#btn-weather { bottom: 46vh; }
+
+@media (min-width: 900px) {
+  .look-zone { width: 300px; height: 220px; }
+}
